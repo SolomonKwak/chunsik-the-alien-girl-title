@@ -40,14 +40,14 @@ As in the logo, 외 has an alien face with antennae and 춘 carries the characte
 
 The glyphs are drawn in Python (`sources/latin.py`, `jamo.py`, `ext.py`, `deva.py`). `sources/ChunsikTheAlienGirlTitle-Regular.ufoz` is exported from the built font. The kanji are adapted from Noto Sans JP; every other glyph was drawn for this font.
 
-To build, put `NotoSansJP.ttf` (variable, from google/fonts) in `sources/` and run:
+To build, run:
 
 ```
-pip install fonttools shapely skia-pathops
-cd sources
-python build.py out.ttf --kanji
-python names.py title out.ttf ChunsikTheAlienGirlTitle-Regular.ttf
+pip install -r requirements.txt
+bash sources/build.sh
 ```
+
+The script downloads Noto Sans JP from google/fonts for the kanji. Kanji outlines may differ slightly by the Noto Sans JP version.
 
 ## License
 
