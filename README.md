@@ -6,6 +6,30 @@ A heavy, slanted display typeface built from the title logo of the Korean web an
 
 (The larger line of each pair is this font.)
 
+외계소녀춘식이 타이틀체 is a free Korean display font (무료 한글 제목 글꼴) for titles, thumbnails, posters and game logos. It is not meant for body text. The font has one style, Regular.
+
+## Use on the web
+
+```css
+@font-face {
+  font-family: "Chunsik the Alien Girl Title";
+  src: url("https://cdn.jsdelivr.net/gh/SolomonKwak/chunsik-the-alien-girl-title@v1.4/fonts/webfonts/ChunsikTheAlienGirlTitle-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+h1 {
+  font-family: "Chunsik the Alien Girl Title", sans-serif;
+  font-weight: 400;
+}
+```
+
+The WOFF2 file is about 660 KB because it holds every Hangul syllable. Set `font-weight: 400` so that browsers do not add a false bold.
+
+## Install on a computer
+
+Download `fonts/ttf/ChunsikTheAlienGirlTitle-Regular.ttf` and open it, or get the ZIP from https://wsc-studio.com/chunsikche/.
+
 ## Coverage
 
 11,172 Hangul syllables, Latin for European languages and Vietnamese, Greek, Cyrillic, Devanagari, Japanese kana and 3,066 kanji, and common symbols. Lowercase Latin, Greek and Cyrillic letters appear as capitals.
@@ -27,6 +51,6 @@ python names.py title out.ttf ChunsikTheAlienGirlTitle-Regular.ttf
 
 ## License
 
-SIL Open Font License 1.1. See `OFL.txt`. The license covers the font only, not the title or characters of the series. `sources/logo.svg` is included only as the drawing the glyphs were built from. It may not be used as a logo or brand of another product.
+SIL Open Font License 1.1. See `OFL.txt`. Free for personal and commercial use in video, print, websites, apps and games. No credit is required. The font file may not be sold on its own. The license covers the font only, not the title or characters of the series. `sources/logo.svg` is included only as the drawing the glyphs were built from. It may not be used as a logo or brand of another product.
 
 Website: https://wsc-studio.com/en/chunsikche/
