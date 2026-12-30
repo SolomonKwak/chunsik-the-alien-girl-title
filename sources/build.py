@@ -69,8 +69,8 @@ if '--kanji' in sys.argv:
         g,w=kanji.kan(chr(c));add('u%04X'%c,g,w,[c])
     print('한자',len(KJ))
 DVFEA=deva.build(add,cm)
-LF,LM=ext.latmarks(add,cm);DVFEA=LF+DVFEA.replace(' GlyphClassDef [',' GlyphClassDef [',1).replace('],,[','],,['+' '.join(LM)+' ',1)
-for q,z in((0x237,'J'),(0x259,'Ə'),(0x256,'Đ'),(0x140,'Ŀ'),(0x292,'Ʒ')):cm[q]=cm[ord(z)]
+LF,LM=ext.latmarks(add,cm,EXT);DVFEA=LF+DVFEA.replace(' GlyphClassDef [',' GlyphClassDef [',1).replace('],,[','],,['+' '.join(LM)+' ',1)
+for q,z in((0x237,'J'),(0x259,'Ə'),(0x256,'Đ'),(0x140,'Ŀ'),(0x292,'Ʒ'),(0x253,'Ɓ'),(0x257,'Ɗ'),(0x254,'Ɔ'),(0x25B,'Ɛ'),(0x272,'Ɲ'),(0x275,'Ɵ')):cm[q]=cm[ord(z)]
 print('확장 글자',len(EXT),'문자코드',len(cm))
 for c in range(0xAC00,0xD7A4):
     g,w=syl(chr(c));add('u%04X'%c,g,w,[c])

@@ -22,17 +22,18 @@ if __name__=='__main__':
     else:
         for r in N.names:
             s=r.toUnicode()
-            if '1.300' in s:r.string=s.replace('1.300','1.400')
-        f['head'].fontRevision=1.4
+            if '1.300' in s:r.string=s.replace('1.300','1.500')
+        f['head'].fontRevision=1.5
         N.names=[r for r in N.names if r.platformID==3]
         for L in(KO,JA,TW,HK,0x409):
             if L==0x409:N.setName('Chunsik the Alien Girl Title Regular',4,3,1,L)
-        N.setName('ChunsikTheAlienGirlTitle-Regular',6,3,1,0x409);N.setName('1.400;WSC;ChunsikTheAlienGirlTitle-Regular',3,3,1,0x409)
+        N.setName('ChunsiktheAlienGirlTitle-Regular',6,3,1,0x409);N.setName('1.500;WSC;ChunsiktheAlienGirlTitle-Regular',3,3,1,0x409)
         o=f['OS/2'];o.usWeightClass=400;o.fsSelection=0x40;o.sTypoAscender,o.sTypoDescender,o.sTypoLineGap=880,-120,0
         from fontTools.ttLib import newTable
         from fontTools.ttLib.tables.ttProgram import Program
         g=newTable('gasp');g.version=1;g.gaspRange={0xFFFF:0x000F};f['gasp']=g
         p=newTable('prep');p.program=Program();p.program.fromAssembly(['PUSHW[]','511','SCANCTRL[]','PUSHB[]','4','SCANTYPE[]']);f['prep']=p
+        m=newTable('meta');m.data={'dlng':'Kore, Latn','slng':'Kore, Latn, Cyrl, Grek, Jpan, Deva'};f['meta']=m
         for L in {r.langID for r in N.names if r.platformID==3 and r.nameID==0}:
             N.setName('Copyright 2026 The Chunsik the Alien Girl Title Project Authors (https://github.com/SolomonKwak/chunsik-the-alien-girl-title)',0,3,1,L);N.setName('This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',13,3,1,L);N.setName('https://openfontlicense.org',14,3,1,L)
     f.save(b)

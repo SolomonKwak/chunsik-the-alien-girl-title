@@ -9,6 +9,7 @@ mir=lambda g,W:A.scale(g,-1,1,origin=(W/2,47))
 def over(g,s,gap=4.5):return g.difference(s.buffer(gap,join_style=2)).union(s)
 def soft():return U(B(0,0,S,94),R(0,36,w,94,18),B(0,36,24,94)).difference(B(S,56,39,74))
 def ring_o():return L('O')[0]
+def hk():return R(-23,0,20,60,14).intersection(B(-24,0,16,38)).difference(B(-6,22,0,39))   # ɓ ɗ ƙ ƴ 의 갈고리
 CY={
 'Б':lambda:(U(soft(),B(0,0,57,25)),w),'Г':lambda:(U(B(0,0,S,94),B(0,0,56,26)),54),'Ґ':lambda:(U(B(0,0,S,94),B(0,0,58,26),B(35,-13,58,10)),57),
 'Д':lambda:(U(Q((20,0),(68,0),(68,70),(8,70)),B(0,64,78,81),B(0,64,22,96),B(56,64,78,96)).difference(Q((37,24),(41,24),(41,56),(32,56))),78),
@@ -34,9 +35,17 @@ CY={
 'Þ':lambda:(U(B(0,0,S,94),R(0,16,w,78,20),B(0,16,24,78)).difference(B(S,38,39,56)),w),
 'ẞ':lambda:(U(R(0,0,59,60,24),R(18,40,w,94,20),B(0,28,S,94)).difference(U(slit(32,24,110,9),Q((66,40),(66,53),(54,46.5)))),w),
 'Ł':lambda:(over(L('L')[0],Q((-9,54),(44,32),(44,46),(-9,68)),3.5),54),'Ħ':lambda:(over(L('H')[0],B(-7,13,71,24),3.5),w),'Ŧ':lambda:(over(L('T')[0],B(6,46,58,58),3.5),64),
-'Ŋ':lambda:(U(L('N')[0],B(43,80,69,100),R(30,84,69,110,10)),69),'Ĳ':lambda:(U(B(0,0,29,94),A.translate(L('J')[0],36,0)),89),
+'Ҷ':lambda:(U(CY['Ч']()[0],B(50,76,73,109)),71),'Ҳ':lambda:(U(L('X')[0],B(54,78,80,109)),77),'Җ':lambda:(U(CY['Ж']()[0],B(86,78,110,109)),107),
+'Ҙ':lambda:(U(L('3')[0],B(21,88,41,110)),61),'Ҫ':lambda:(U(L('C')[0],B(22,88,42,110)),w),'Ҡ':lambda:(U(A.translate(L('K')[0],15,0),B(0,0,38,24)),83),
+'Ҝ':lambda:(U(B(0,0,S,94),B(20,40,58,54),B(35,22,45,72),A.translate(L('K')[0].intersection(B(S,-1,99,95)),25,0)),93),
+'Ҹ':lambda:(U(B(52,0,79,94),B(0,0,79,36),R(0,4,79,62,20),B(35,20,44,76)).difference(U(B(S,-1,35,36),B(44,-1,52,36))),79),
+'Ҥ':lambda:(U(L('H')[0],B(q,0,94,25)),92),'Ҕ':lambda:(U(B(0,0,S,94),B(0,0,56,24),R(0,36,62,113,20).difference(U(B(S,62,35,97),B(-1,94,24,114)))),62),
+'Ѣ':lambda:(U(soft(),B(-13,9,44,25)),w),'Ѫ':lambda:(U(Q((0,0),(88,0),(58,46),(30,46)),R(0,42,88,130,24).intersection(B(-1,0,99,94))).difference(U(Q((36,21),(52,21),(46,31),(42,31)),B(24,68,32,95),B(56,68,64,95))),88),
+'Ɛ':lambda:(mir(L('3')[0],61),61),'Ɔ':lambda:(mir(L('C')[0],w),w),'Ɲ':lambda:(U(L('N')[0],B(0,80,25,100),R(-16,84,25,110,10)),69),
+'Ɓ':lambda:(U(L('B')[0],hk()),w),'Ɗ':lambda:(U(L('D')[0],hk()),w),'Ƙ':lambda:(U(L('K')[0],A.translate(mir(hk(),0),66,0)),70),'Ƴ':lambda:(U(L('Y')[0],A.translate(mir(hk(),0),70,0)),70),
+'Ǥ':lambda:(U(L('G')[0],B(58,59,80,71)),w),'Ӊ':lambda:(U(L('H')[0],Q((46,74),(64,74),(75,80),(64,110),(44,110))),70),'Ŋ':lambda:(U(L('N')[0],B(43,80,69,100),R(30,84,69,110,10)),69),'Ĳ':lambda:(U(B(0,0,29,94),A.translate(L('J')[0],36,0)),89),
 }
-SAME=dict(zip('АВЕКМНОРСТУХІЈЅҮ','ABEKMHOPCTYXIJSY'));SAME.update(zip('ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ','ABEZHIKMNOPTYX'));SAME.update({'Γ':'Г','Θ':'Ө','Π':'П','Φ':'Ф','Ð':'Đ','Ɖ':'Đ','Ә':'Ə'})
+SAME=dict(zip('АВЕКМНОРСТУХІЈЅҮ','ABEKMHOPCTYXIJSY'));SAME.update(zip('ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ','ABEZHIKMNOPTYX'));SAME.update({'Γ':'Г','Θ':'Ө','Π':'П','Φ':'Ф','Ð':'Đ','Ɖ':'Đ','Ә':'Ə','Ӏ':'I','Ӕ':'Æ','Ɵ':'Ө'})
 # 악센트: 위는 -26~-6, 아래는 100~112
 def tri(cx,up=True):return Q((cx-17,-6),(cx-7,-22),(cx+7,-22),(cx+17,-6),(cx+4,-6),(cx,-12),(cx-4,-6))
 def ab(m,c):
@@ -46,8 +55,8 @@ def ab(m,c):
     '\u0306':lambda:R(c-20,-34,c+20,-6,13).intersection(B(c-30,-22,c+30,0)).difference(R(c-9,-40,c+9,-14,6)),'\u030A':lambda:Point(c,-15).buffer(11).difference(Point(c,-15).buffer(4)),'\u0307':lambda:B(c-10,-23,c+10,-6),
     '\u030B':lambda:U(Q((c-19,-6),(c-10,-24),(c+4,-24),(c-6,-6)),Q((c+3,-6),(c+12,-24),(c+26,-24),(c+16,-6))),'\u0304':lambda:B(c-20,-19,c+20,-7),'\u0309':lambda:U(R(c-12,-26,c+12,-10,7).difference(B(c-14,-19,c+1,-9)),B(c-6,-14,c+5,-5)),
     '\u0327':lambda:U(B(c-7,90,c+7,100),R(c-14,97,c+13,112,6).difference(B(c-15,101,c+1,106))),'\u0326':lambda:Q((c-6,99),(c+12,99),(c+2,113),(c-13,113)),'\u0328':lambda:U(R(c+2,90,c+26,112,8).difference(B(c+15,90,c+27,104))),
-    '\u0323':lambda:B(c-10,98,c+10,111),'\u0331':lambda:B(c-20,99,c+20,110),'\u0325':lambda:Point(c,104).buffer(8),'\u0324':lambda:U(B(c-22,98,c-5,110),B(c+5,98,c+22,110)),'\u032D':lambda:T(tri(c),0,120),'\u0330':lambda:T(B(c-20,99,c+20,110),0,0)}[m]()
-BELOW=set('\u0327\u0326\u0328\u0323\u0331\u0325\u0324\u032D\u0330')
+    '\u0323':lambda:B(c-10,98,c+10,111),'\u0331':lambda:B(c-20,99,c+20,110),'\u0325':lambda:Point(c,104).buffer(8),'\u0324':lambda:U(B(c-22,98,c-5,110),B(c+5,98,c+22,110)),'\u032D':lambda:T(tri(c),0,120),'\u0329':lambda:B(c-7,98,c+7,115),'\u0330':lambda:T(B(c-20,99,c+20,110),0,0)}[m]()
+BELOW=set('\u0329\u0327\u0326\u0328\u0323\u0331\u0325\u0324\u032D\u0330')
 def base(c):
     if c in SAME:c=SAME[c]
     if c in CY:return CY[c]()
@@ -213,9 +222,9 @@ SY['ゞ']=lambda:(U(SY['ゝ']()[0],A.translate(dak(),66,-2)),94);SY['ヾ']=lambd
 SY['ẞ']=lambda:tx('SS')
 for c_,m_ in zip('ˆˇ˘˙˚˜˝','\u0302\u030C\u0306\u0307\u030A\u0303\u030B'):SY[c_]=(lambda m_:lambda:(A.translate(ab(m_,23),0,27),46))(m_)
 SY['˛']=lambda:(A.translate(ab('\u0328',4),0,0),30);SY['Ŀ']=lambda:(U(L('L')[0],B(38,34,56,54)),56);SY['ŉ']=lambda:tx('’N');SY['◌']=lambda:(U(*[Point(47+36*math.cos(i*math.pi/5),47+36*math.sin(i*math.pi/5)).buffer(6.5) for i in range(10)]),94)
-SY['Ʒ']=lambda:L('3');SY['ʻ']=lambda:L('‘');SY['ʼ']=lambda:L('’');SY['ʹ']=lambda:SY['′']()
-MARKS='\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u0309\u030A\u030B\u030C\u0323\u0324\u0325\u0326\u0327\u0328\u032D\u0330\u0331'
-def latmarks(add,cm):
+SY['ΐ']=lambda:compose('Ḯ');SY['ΰ']=lambda:compose('Y\u0308\u0301');SY['Ǯ']=lambda:compose('3\u030C');SY['Ʒ']=lambda:L('3');SY['ʻ']=lambda:L('‘');SY['ʼ']=lambda:L('’');SY['ʹ']=lambda:SY['′']()
+MARKS='\u0329\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u0309\u030A\u030B\u030C\u0323\u0324\u0325\u0326\u0327\u0328\u032D\u0330\u0331'
+def latmarks(add,cm,EXT={}):
     """결합 부호와 붙는 자리"""
     SC=8.2;X=lambda x,y:round((x+3.4+SH*(47-y))*SC);Y=lambda y:round((94-y)*SC-40);ms=[];F=''
     for m in MARKS+'\u031B':
@@ -228,6 +237,12 @@ def latmarks(add,cm):
         if not n or n in done:continue
         done.add(n);W=glyph(c)[1]
         P['LT'].append(f'  pos base {n} <anchor {X(W/2,0)} {Y(0)}> mark @LT;');P['LB'].append(f'  pos base {n} <anchor {X(W/2,100)} {Y(100)}> mark @LB;');P['LH'].append(f'  pos base {n} <anchor {X(W-14,0)} {Y(0)}> mark @LH;')
+    for k in sorted({k for k in EXT.values() if len(ud.normalize('NFD',k))>1 and k not in CY}):   # 이미 부호가 있는 글자: 비어 있는 쪽에만 새 부호를 붙인다
+        n=cm.get(ord(k));d=ud.normalize('NFD',k)
+        if not n or n in done or not base(d[0]):continue
+        done.add(n);W=glyph(k)[1]
+        if not [m for m in d[1:] if m not in BELOW]:P['LT'].append(f'  pos base {n} <anchor {X(W/2,0)} {Y(0)}> mark @LT;')
+        if not [m for m in d[1:] if m in BELOW]:P['LB'].append(f'  pos base {n} <anchor {X(W/2,100)} {Y(100)}> mark @LB;')
     F+=''.join(f'lookup {k} {{\n'+'\n'.join(v)+f'\n}} {k};\n' for k,v in P.items())+'feature mark {\n lookup LT;\n lookup LB;\n lookup LH;\n} mark;\n'
     return F,ms
 def glyph(c):

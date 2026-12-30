@@ -13,7 +13,7 @@ A heavy, slanted display typeface built from the title logo of the Korean web an
 ```css
 @font-face {
   font-family: "Chunsik the Alien Girl Title";
-  src: url("https://cdn.jsdelivr.net/gh/SolomonKwak/chunsik-the-alien-girl-title@v1.4/fonts/webfonts/ChunsikTheAlienGirlTitle-Regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/SolomonKwak/chunsik-the-alien-girl-title@v1.5/fonts/webfonts/ChunsiktheAlienGirlTitle-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -28,7 +28,7 @@ The WOFF2 file is about 660 KB because it holds every Hangul syllable. Set `font
 
 ## Install on a computer
 
-Download `fonts/ttf/ChunsikTheAlienGirlTitle-Regular.ttf` and open it, or get the ZIP from https://wsc-studio.com/chunsikche/.
+Download `fonts/ttf/ChunsiktheAlienGirlTitle-Regular.ttf` and open it, or get the ZIP from https://wsc-studio.com/chunsikche/.
 
 ## Coverage
 
@@ -36,9 +36,11 @@ Download `fonts/ttf/ChunsikTheAlienGirlTitle-Regular.ttf` and open it, or get th
 
 As in the logo, 외 has an alien face with antennae and 춘 carries the character 美.
 
+Version 1.5 adds letters for more Cyrillic languages (Tajik, Uzbek, Tatar, Bashkir, Chuvash, Azerbaijani, Sakha, Chechen, Ossetic and others) and for Bambara, Hausa, Fulah, Twi and Yoruba.
+
 ## Sources
 
-The glyphs are drawn in Python (`sources/latin.py`, `jamo.py`, `ext.py`, `deva.py`). `sources/ChunsikTheAlienGirlTitle-Regular.ufoz` is exported from the built font. The kanji are adapted from Noto Sans JP; every other glyph was drawn for this font.
+The glyphs are drawn in Python (`sources/latin.py`, `jamo.py`, `ext.py`, `deva.py`). `sources/ChunsiktheAlienGirlTitle-Regular.ufoz` is exported from the built font. The kanji are adapted from Noto Sans JP; every other glyph was drawn for this font.
 
 To build, run:
 
